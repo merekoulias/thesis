@@ -1,0 +1,43 @@
+.claude/skills/section-guide/learnings.md
+  s_10b6bb307833d7::t_dbab6b679e80df 28-29,34,46-47
+.claude/skills/thesis-asset/learnings.md
+  s_41c86951bcece5::t_a99cf26f94f4c2 11-12,23
+docs/ai-use.md
+  s_41c86951bcece5::t_b78ff3c1fe5735 49,58,64
+thesis_assets/manifest.yaml
+  s_41c86951bcece5::t_2cd8205c573d5b 51-80
+thesis_assets/provenance.json
+  s_41c86951bcece5::t_1b9c8309c7007b 2-19,21-22,25-26
+thesis_assets/render/ch2.py
+  s_41c86951bcece5::t_1859557334dd61 8-9,20,100-195
+thesis_assets/render/style.py
+  s_10b6bb307833d7::t_c9fa809ecb6124 131,144-145,163
+thesis_assets/tables/model-comparison.csv
+  s_41c86951bcece5::t_dad373e28a07b6 1-5
+thesis_assets/tables/model-comparison.html
+  s_41c86951bcece5::t_6938364b3c37e3 1-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "89c555e9f653f9ccf31358ddcaa348745afa8089",
+  "prompts": {},
+  "sessions": {
+    "s_10b6bb307833d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3994289e-4fc6-46a8-a091-7f48cf88474f",
+        "model": "unknown"
+      },
+      "human_author": "merekoulias <cmerekoulias@gmail.com>"
+    },
+    "s_41c86951bcece5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f5fe65e-1fc1-474e-b78e-f2c76249ab8d",
+        "model": "unknown"
+      },
+      "human_author": "merekoulias <cmerekoulias@gmail.com>"
+    }
+  }
+}
