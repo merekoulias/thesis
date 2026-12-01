@@ -25,11 +25,13 @@ What the section-guide skill has learned from the user. Read before every use; e
 - (2026-11-23) Register a guide's key numbers in `thesis_assets/numbers.yaml` when the guide plans them (the user asked for this before writing ¶12), and name the register ids in the paragraph's Evidence. Percentages use the source flags `percent` / `complement`.
 - (2026-11-21) Length planning: the department template (`text/thesis.docx`) is Times New Roman, body 11 pt, 1.5 line spacing, A4 with 3 cm margins top, bottom and left and 2 cm on the right. That gives about 33 lines and 400–450 words per full page, about 13–14 words per line. Give section lengths in lines as well as pages.
 
+- (2026-11-23) Paragraph review of a paragraph written before the question template (no questions in the guide): build the coverage table from the plan's **Says** points, adding the archived guide's plan, and say so in the report.
+
 ## The user's writing style
 
 <!-- Patterns seen in the user's own text (review mode) that guides should match. -->
 
-- (2026-11-21, Ch. 2 ¶2 draft) The user writes in a narrative voice, with rhetorical turns («Κάπου εδώ, η λύση φαίνεται απλή…», «Τουλάχιστον έτσι ήταν αρχικά πιστευτό»). Watch for informal register, and for story arcs ("believed, until it was revealed") that the sources don't support. Recurring language issues: article and case agreement, and «χαρακτηριστικά» used for features (the glossary says «μεταβλητές εισόδου»). Translations of English source phrases can shift meaning ("less money left on the table" became "fewer losses"), so check them against the source.
+- (2026-11-21, Ch. 2 ¶2; confirmed 2026-11-23) The user writes in a narrative voice, with rhetorical turns. Recurring issues to check in every review: (a) article, number and case agreement (Η/Οι, singular verb after a plural subject, genitive after «μείωση των …»); (b) hedges dropped from the source: "can" becomes a fact, "for their proponents" disappears, a generic attribution («οι επιστήμονες») replaces the real one; (c) small qualifiers added that no source has («άμεσης μορφής»); (d) «χαρακτηριστικά» for features (glossary: «μεταβλητές εισόδου»); (e) translations of English source phrases that shift meaning. Guides should put the source's hedge word in the clue so it survives into the Greek.
 
 ## Section notes
 
@@ -41,8 +43,8 @@ What the section-guide skill has learned from the user. Read before every use; e
 - (2026-11-23) Inserting citations and English terms into the user's text moved to the `annotate-paragraph` skill (with the 2026-11-21 learning about not rewriting the user's draft). Review only checks them.
 - (2026-11-21, narrowed 2026-11-23) Guides only plan points the collected sources support; going beyond the bibliography is the user's call alone. In review mode, when the user's own text makes a claim no vault source supports, set out both options (narrow the claim, or add a named source) and let the user choose.
 - 5.3: answers the reading of Directive Art. 6 on protected attributes as model inputs (placement delegated by the user, 2026-11-17; the reading itself is still the user's). Ch. 2 only points there.
-- (2026-11-23) The Ch. 2 text is in `text/3-fairness-in-ML.docx` (misnamed; it holds Ch. 2 ¶1–¶2). Ch. 1 and Ch. 3 have no text yet; `thesis.docx` is the department template.
-- Ch. 2 ¶2 (drafted 2026-11-21, no citations yet): already says that credit scores estimate default risk and guide the decision, the benefits for lenders and borrowers, the systematic-disadvantage concern for groups (gender, age) in access and cost, and that dropping the protected variables fails because of proxies (triangulation). ¶6 and ¶18 refer back instead of repeating it.
+- (2026-11-23) The Ch. 2 text is in `text/chapters/2-credit-scoring-and-ml.docx` (renamed from `text/3-fairness-in-ML.docx`). Ch. 1 and Ch. 3 have no text yet; `thesis.docx` is the department template. Read tracked changes with `pandoc --track-changes=all`.
+- Ch. 2 ¶2 (reviewed 2026-11-23, revision pending): says that credit scores estimate default risk and support the lending decision, are computed by scoring systems and used widely for loans of any size; the benefits for lenders (fewer non-performing loans, fewer missed profit opportunities) and borrowers (small borrowers included, human bias removed); the "hidden biases" concern (Fed report p. 3, Hurlin p. 2); systematic disadvantage of groups (gender, age) in access (approval) or cost (interest rate); dropping the protected variables is not enough because other features act as proxies (triangulation). Ends by handing over to ¶3 (how a risk score becomes a decision). ¶6 and ¶18 refer back instead of repeating it; ¶18 may add Hurlin p. 23–24 (most models pass once gender is dropped, the ANN does not) only if ¶2 does not take it.
 
 ## Template changes
 

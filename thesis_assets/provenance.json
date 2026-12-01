@@ -1,11 +1,29 @@
 {
-  "roc-illustration": {
-    "built_at": "2026-11-21T14:51:25+00:00",
-    "git_commit": "12eed1db475805d1c12ac212c90ae55c57fd6799",
+  "model-comparison": {
+    "built_at": "2026-11-23T18:51:39+00:00",
+    "git_commit": "a37480fde57ccbe501e16999b2c254c8cdfe8d37",
     "git_dirty": true,
     "inputs": {
-      "thesis_assets/render/ch2.py": "edf8ce887c90313c0b00b72f7d978a812e64cb2f7a36af459faef69237aad2f3",
-      "thesis_assets/render/style.py": "fec40f06bae1313eef9c3792194d2efd1825875f743edbdf5a71966d04d78fda"
+      "configs/models/logreg.yaml": "ee8b2916c68e8559b68be704b18ff3ec61ba0615e4b2119b4bcd2bd5e985fb7f",
+      "configs/models/rf.yaml": "c77e37794ec76e3d3bf9bd5a40aa66913f9508ea74b8dfcfae122a47cd6ec3e0",
+      "configs/models/lgbm.yaml": "8715bf94d0af27f5c91866cb5b66cba7cc54c88dd7baf5cff950687feb9c3674",
+      "configs/models/mlp.yaml": "9c6be57c959ec06116fa1c6c16b9af7e7f54b816dc1c3587961f70f880029aa2",
+      "src/models/registry.py": "ec0752e5f01d65dd7ffaf037193ce2673cb3a42db8669f0502abb8be0b3db174",
+      "thesis_assets/render/ch2.py": "fcb045027f0798eac085766c41fbe0be9c628b9b2bb98159654fdacb20e8217d",
+      "thesis_assets/render/style.py": "b00875dc7df6691c2c64fcfd3503a168bd9696b2c579b0cc7b3a34fdc78db079"
+    },
+    "outputs": {
+      "thesis_assets/tables/model-comparison.csv": "76c2e4c86c157a67d48d4756ce04367a571bf2c7047e13893964f400f8863c11",
+      "thesis_assets/tables/model-comparison.html": "383c161771fc4c9d65143edf634439cd29a9ca19dc1b50b2786508e2ba28f796"
+    }
+  },
+  "roc-illustration": {
+    "built_at": "2026-11-23T18:51:48+00:00",
+    "git_commit": "a37480fde57ccbe501e16999b2c254c8cdfe8d37",
+    "git_dirty": true,
+    "inputs": {
+      "thesis_assets/render/ch2.py": "fcb045027f0798eac085766c41fbe0be9c628b9b2bb98159654fdacb20e8217d",
+      "thesis_assets/render/style.py": "b00875dc7df6691c2c64fcfd3503a168bd9696b2c579b0cc7b3a34fdc78db079"
     },
     "outputs": {
       "thesis_assets/figures/roc-illustration.png": "232778462b24026d5409ffa08dfa6d9a9be98bd7ce0e7858efead6862d2f3521",

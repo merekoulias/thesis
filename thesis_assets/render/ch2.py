@@ -5,6 +5,8 @@ from typing import List
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
+import yaml
 from scipy.stats import norm
 
 from thesis_assets.render.style import (
@@ -15,6 +17,7 @@ from thesis_assets.render.style import (
     cm,
     greek_formatter,
     save_figure,
+    save_table,
 )
 
 ROC_BINORMAL_A = 1.19
@@ -94,3 +97,99 @@ def roc_illustration(out_stem: Path) -> List[Path]:
     ax.set_xlabel("Ποσοστό ψευδώς θετικών (FPR)")
     ax.set_ylabel("Ποσοστό αληθώς θετικών (TPR)")
     return save_figure(fig, out_stem)
+
+
+MODEL_CONFIG_DIR = Path(__file__).resolve().parents[2] / "configs" / "models"
+"""Model configs; the table reads the tuned hyperparameter names from them."""
+
+_LOG_STD = "Λογαριθμικός μετασχηματισμός με πρόσημο και τυποποίηση"
+_NONE = "Καμία"
+_FLEX_HIGH = "Υψηλή: μη γραμμικές σχέσεις και αλληλεπιδράσεις"
+_INTERP_LOW = "Χαμηλή: σύνολο πολλών δέντρων"
+
+MODEL_ROWS = (
+    {
+        "config": "logreg",
+        "Μοντέλο": "Logistic regression",
+        "Πώς προκύπτει η R": (
+            "Σιγμοειδής συνάρτηση ενός γραμμικού συνδυασμού "
+            "των μεταβλητών εισόδου"
+        ),
+        "Ευελιξία": "Χαμηλή: γραμμική ως προς τα log-odds",
+        "Ερμηνευσιμότητα": "Υψηλή: ένας συντελεστής ανά μεταβλητή",
+        "Προεπεξεργασία εισόδων": _LOG_STD,
+    },
+    {
+        "config": "rf",
+        "Μοντέλο": "Random forest",
+        "Πώς προκύπτει η R": (
+            "Μέσος όρος των δέντρων· κάθε δέντρο δίνει το ποσοστό "
+            "Y = 1 στο φύλλο όπου πέφτει η αίτηση"
+        ),
+        "Ευελιξία": _FLEX_HIGH,
+        "Ερμηνευσιμότητα": _INTERP_LOW,
+        "Προεπεξεργασία εισόδων": _NONE,
+    },
+    {
+        "config": "lgbm",
+        "Μοντέλο": "LightGBM (gradient boosting)",
+        "Πώς προκύπτει η R": (
+            "Σιγμοειδής του αθροίσματος δέντρων που προστίθενται διαδοχικά, "
+            "το καθένα για να διορθώσει τα σφάλματα των προηγούμενων"
+        ),
+        "Ευελιξία": _FLEX_HIGH,
+        "Ερμηνευσιμότητα": _INTERP_LOW,
+        "Προεπεξεργασία εισόδων": _NONE,
+    },
+    {
+        "config": "mlp",
+        "Μοντέλο": "Multilayer perceptron (MLP)",
+        "Πώς προκύπτει η R": (
+            "Σιγμοειδής έξοδος μετά από κρυφά στρώματα "
+            "με μη γραμμική συνάρτηση ενεργοποίησης"
+        ),
+        "Ευελιξία": _FLEX_HIGH,
+        "Ερμηνευσιμότητα": "Χαμηλή: πολλά βάρη χωρίς άμεση ερμηνεία",
+        "Προεπεξεργασία εισόδων": _LOG_STD,
+    },
+)
+"""Descriptions per model. Sources: ESL §4.4, §15.2, §10.10, §11.3; the
+preprocessing is ``SignedLogStandardScaler`` in ``src/models/registry.py``."""
+
+HYPERPARAM_COLUMN = "Υπερπαράμετροι που ρυθμίζονται"
+
+
+def _tuned_hyperparameters(config: str) -> str:
+    """Names of the tuned hyperparameters of one model, from its config.
+
+    Args:
+        config: Model name, the stem of ``configs/models/<config>.yaml``.
+
+    Returns:
+        The ``search_space`` keys, comma-separated, in config order.
+    """
+    path = MODEL_CONFIG_DIR / f"{config}.yaml"
+    spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return ", ".join(spec["search_space"])
+
+
+def model_comparison(out_stem: Path) -> List[Path]:
+    """Text table of the four credit scoring models (Ch. 2, Table 2.1).
+
+    One row per model: how the score R is formed, flexibility,
+    interpretability, input preprocessing and the tuned hyperparameter names
+    (read from ``configs/models/*.yaml``).
+
+    Args:
+        out_stem: Output path without suffix.
+
+    Returns:
+        The CSV and HTML paths.
+    """
+    rows = []
+    for row in MODEL_ROWS:
+        cells = {k: v for k, v in row.items() if k != "config"}
+        cells[HYPERPARAM_COLUMN] = _tuned_hyperparameters(str(row["config"]))
+        rows.append(cells)
+    table = pd.DataFrame(rows)
+    return save_table(table, out_stem, decimals=0, text_align="left")

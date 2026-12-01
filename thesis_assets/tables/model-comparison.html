@@ -1,0 +1,46 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><style>table{border-collapse:collapse;font-family:'Times New Roman';font-size:11pt}th,td{padding:2pt 6pt;text-align:left;vertical-align:top}th:first-child,td:first-child{text-align:left}thead tr{border-top:1pt solid #000;border-bottom:0.5pt solid #000}tbody tr:last-child{border-bottom:1pt solid #000}</style><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Μοντέλο</th>
+      <th>Πώς προκύπτει η R</th>
+      <th>Ευελιξία</th>
+      <th>Ερμηνευσιμότητα</th>
+      <th>Προεπεξεργασία εισόδων</th>
+      <th>Υπερπαράμετροι που ρυθμίζονται</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Logistic regression</td>
+      <td>Σιγμοειδής συνάρτηση ενός γραμμικού συνδυασμού των μεταβλητών εισόδου</td>
+      <td>Χαμηλή: γραμμική ως προς τα log-odds</td>
+      <td>Υψηλή: ένας συντελεστής ανά μεταβλητή</td>
+      <td>Λογαριθμικός μετασχηματισμός με πρόσημο και τυποποίηση</td>
+      <td>C</td>
+    </tr>
+    <tr>
+      <td>Random forest</td>
+      <td>Μέσος όρος των δέντρων· κάθε δέντρο δίνει το ποσοστό Y = 1 στο φύλλο όπου πέφτει η αίτηση</td>
+      <td>Υψηλή: μη γραμμικές σχέσεις και αλληλεπιδράσεις</td>
+      <td>Χαμηλή: σύνολο πολλών δέντρων</td>
+      <td>Καμία</td>
+      <td>max_features, min_samples_leaf, max_depth, max_samples</td>
+    </tr>
+    <tr>
+      <td>LightGBM (gradient boosting)</td>
+      <td>Σιγμοειδής του αθροίσματος δέντρων που προστίθενται διαδοχικά, το καθένα για να διορθώσει τα σφάλματα των προηγούμενων</td>
+      <td>Υψηλή: μη γραμμικές σχέσεις και αλληλεπιδράσεις</td>
+      <td>Χαμηλή: σύνολο πολλών δέντρων</td>
+      <td>Καμία</td>
+      <td>num_leaves, min_child_samples, subsample, colsample_bytree, reg_alpha, reg_lambda</td>
+    </tr>
+    <tr>
+      <td>Multilayer perceptron (MLP)</td>
+      <td>Σιγμοειδής έξοδος μετά από κρυφά στρώματα με μη γραμμική συνάρτηση ενεργοποίησης</td>
+      <td>Υψηλή: μη γραμμικές σχέσεις και αλληλεπιδράσεις</td>
+      <td>Χαμηλή: πολλά βάρη χωρίς άμεση ερμηνεία</td>
+      <td>Λογαριθμικός μετασχηματισμός με πρόσημο και τυποποίηση</td>
+      <td>hidden_layer_sizes, alpha, learning_rate_init, batch_size, max_iter</td>
+    </tr>
+  </tbody>
+</table></html>

@@ -48,3 +48,33 @@ assets:
       Ch. 2 guide Fig. 2.2, referenced in ¶13. Illustrative, reads no data:
       binormal TPR = Φ(a + Φ⁻¹(FPR)), a = 1.19, AUC = Φ(a/√2) ≈ 0.80. Not the
       thesis's own ROC (that is a Ch. 7 result).
+
+  - id: model-comparison
+    kind: table
+    chapter: "2.2"
+    caption: >-
+      Τα τέσσερα μοντέλα πιστωτικής βαθμολόγησης της εργασίας. Από τη logistic
+      regression προς τα σύνολα δέντρων (random forest, LightGBM) και το MLP η
+      ευελιξία αυξάνεται και η ερμηνευσιμότητα μειώνεται· και τα τέσσερα δίνουν βαθμολογία κινδύνου
+      R ∈ [0, 1], στην οποία εφαρμόζεται ο ίδιος κανόνας απόφασης. Η προεπεξεργασία
+      εκτιμάται μόνο στα δεδομένα εκπαίδευσης· οι υπερπαράμετροι δίνονται με τα
+      ονόματα του κώδικα.
+    used_in: [thesis]
+    source:
+      render: thesis_assets.render.ch2:model_comparison
+      inputs:
+        - configs/models/logreg.yaml
+        - configs/models/rf.yaml
+        - configs/models/lgbm.yaml
+        - configs/models/mlp.yaml
+        - src/models/registry.py
+    notes: >-
+      Ch. 2 guide Table 2.1, referenced in ¶11. Text-only: descriptions from ESL
+      §4.4 (LR), §15.2 (RF), §10.10 (gradient boosting), §11.3 (MLP) and Lessmann
+      et al. (§3.1–3.2, p. 14–19); hyperparameter names are the search_space keys
+      of configs/models/*.yaml; preprocessing from src/models/registry.py
+      (SignedLogStandardScaler for logreg and mlp). Flexibility and
+      interpretability are two-level on purpose: no vault source ranks RF,
+      LightGBM and MLP against each other. Model names in English (user
+      request, 2026-11-23).
+

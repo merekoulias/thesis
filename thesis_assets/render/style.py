@@ -128,6 +128,7 @@ def save_table(
     out_stem: Path,
     decimals: int,
     formatters: Optional[dict] = None,
+    text_align: str = "right",
 ) -> List[Path]:
     """Save a table as an exact CSV plus a Word-ready HTML table.
 
@@ -140,6 +141,8 @@ def save_table(
         out_stem: Output path without suffix (given by ``build.py``).
         decimals: Default decimals for float columns in the HTML.
         formatters: Optional column → ``Callable[[value], str]`` overrides.
+        text_align: Alignment of the non-first columns in the HTML: ``"right"``
+            for numbers, ``"left"`` for text-only tables.
 
     Returns:
         The CSV and HTML paths.
@@ -157,7 +160,7 @@ def save_table(
     style = (
         f"table{{border-collapse:collapse;font-family:'{FONT_FAMILY}';"
         f"font-size:{FONT_SIZE_PT:g}pt}}"
-        "th,td{padding:2pt 6pt;text-align:right}"
+        f"th,td{{padding:2pt 6pt;text-align:{text_align};vertical-align:top}}"
         "th:first-child,td:first-child{text-align:left}"
         "thead tr{border-top:1pt solid #000;border-bottom:0.5pt solid #000}"
         "tbody tr:last-child{border-bottom:1pt solid #000}"
