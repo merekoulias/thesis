@@ -3,7 +3,7 @@ name: thesis-asset
 description: >-
   Creates, updates, removes or audits a table, figure, diagram or other visual
   asset for the thesis or the presentation, and freezes it in thesis_assets/
-  with its manifest entry, Greek caption, provenance and AI-use log row. Use
+  with its manifest entry, short Greek caption, provenance and AI-use log row. Use
   when the user asks to make, draw, plot, render, change, restyle, move or
   remove a thesis figure/table/diagram, or to check that the thesis assets are
   up to date before sending a draft.
@@ -58,6 +58,7 @@ Never edit `thesis.docx` or any chapter `.docx`, anything in `src/` or `artifact
 
    If the chapter, or what the reader should see, is missing and the chapter guide doesn't give it, ask. Don't guess. Anything the user specified overrides `style.md` for this asset only.
 2. **Check the content before drawing.**
+   - Every encoding (line style, shading, markers) must be labelled in the asset, because the short caption won't explain it.
    - Notation must match the thesis: X, Y, R, t, Ŷ (Ŷ = 1 means refused), A, G, and the decision rule Ŷ = 1{R > t}, as in `src/fairness/thresholds.py` and the Ch. 2 guide.
    - Symbols the text doesn't define yet must be flagged.
    - Greek terms must match the glossary.
@@ -73,7 +74,7 @@ Never edit `thesis.docx` or any chapter `.docx`, anything in `src/` or `artifact
    - `thesis_assets/diagrams/<id>.drawio`, or
    - a copy of an artifact (`copy`) when the artifact already meets `style.md`. It rarely does, because artifact figures are in English.
 6. **Add the manifest entry:** `id`, `kind`, `chapter`, `caption`, `used_in`, `source`, `notes`.
-   - The caption is Greek, has no "Σχήμα N:" prefix (Word numbers figures), and says what the reader should see. It must explain any encoding the figure has no legend for, such as "διακεκομμένη γραμμή = …".
+   - **Every asset gets a short caption** (`style.md` → Captions): Greek, no "Σχήμα N:" prefix (Word numbers figures), **at most 12 words**, one phrase saying what the asset displays. No interpretation and no encoding key in it: what to see goes in the pointer sentence for the text (step 11), and encodings are labelled in the asset itself (step 2). `build.py` rejects longer captions.
    - If the asset shows headline numbers that the text will quote, add them to `numbers.yaml`.
 7. **Build and check:** `python -m thesis_assets.build --only <id>`, then `python -m thesis_assets.build --check`. Both must pass. Fix and repeat until they do.
 8. **Look at the output.** Read the PNG, or open the HTML for tables. Check for overlapping or clipped text, text crossing lines, wrong glyphs (Ŷ, −, ≈, ∈), the decimal comma, width ≤ 16 cm and black-and-white legibility. Fix and rebuild until clean, at most three rounds. Then report anything still not right.
@@ -82,7 +83,7 @@ Never edit `thesis.docx` or any chapter `.docx`, anything in `src/` or `artifact
 11. **Reply** with:
     - the PNG (show it)
     - the paths of the SVG/PNG or CSV/HTML
-    - the caption
+    - the short caption (to paste under the figure, or above the table)
     - one sentence the text could use to point to the asset and say what to see in it (a suggestion; the user writes the text)
     - how to insert it in Word, from `style.md`
     - glossary additions
@@ -118,6 +119,7 @@ Run this before a draft goes to the supervisor.
    - captions in Word with no manifest entry: an asset not frozen
    - manifest entries with `used_in: thesis` whose caption is not in Word: the asset was removed, or its caption was edited in one place only
    - captions that differ slightly between Word and the manifest: show both
+   - captions in Word or the manifest that are longer than 12 words or carry more than one sentence
 3. For each `numbers.yaml` entry, check that the value appears in the text, written with a Greek decimal comma.
 4. List the `_TODO_` rows still open in `docs/ai-use.md`.
 5. Report as a checklist. Fix nothing without asking.

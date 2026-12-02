@@ -32,7 +32,8 @@ These defaults apply unless the user's request or `learnings.md` says otherwise.
 - Table: open `<id>.html` in a browser, copy the table and paste it into Word. Then *Insert Caption → Πίνακας* **above** the table.
 
 ## Captions
-- Greek, without the "Σχήμα N:" / "Πίνακας N:" prefix (Word adds it).
-- The first sentence says what the asset is. The rest says what the reader should see, plus any encoding the asset has no legend for (dashed lines, shading).
-- Illustrative assets say so: "Ενδεικτική …", "υποθετικά δεδομένα".
-- Data-driven assets name the data and the sample if the text doesn't: "Home Credit, n = 307.507 αιτήσεις". Greek thousands separator is a dot.
+- **Every asset is followed by a short caption** (tables: preceded, above the table). Greek, without the "Σχήμα N:" / "Πίνακας N:" prefix (Word adds it).
+- **Very few words: at most 12** (`build.py` enforces `CAPTION_MAX_WORDS`). One noun phrase saying what the asset displays, with no full stop and no second sentence. Examples: "Από τη βαθμολογία κινδύνου στην απόφαση πίστωσης", "Σύγκριση των τεσσάρων μοντέλων πιστωτικής βαθμολόγησης".
+- No interpretation in the caption. What the reader should notice goes in the running text (the pointer sentence the skill suggests). Encodings (dashed lines, shading, markers) are labelled in the asset itself, not explained in the caption.
+- Illustrative assets say so: "Ενδεικτική …" or "(υποθετικά δεδομένα)".
+- Data-driven assets may add the data in parentheses if it fits the word limit: "(Home Credit, LightGBM)". Sample sizes go in the text. Greek thousands separator is a dot.

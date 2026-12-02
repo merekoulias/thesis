@@ -33,5 +33,5 @@ edge:    endArrow=block;endFill=1;endSize=6;html=0;strokeColor=#000000;   (+ fon
 - Flow left to right unless the user asks otherwise. Branch vertically from a decision (diamond), with the "yes" branch up and the "no" branch down.
 - Keep boxes on one row the same height, and leave 20–25 px between boxes.
 - Align the centres of boxes connected by straight arrows, so the arrows are straight.
-- No title box. No legend unless the caption can't carry the encoding.
+- No title box. Label encodings in the diagram itself (e.g. a dashed box that says "δεν παρατηρείται"); the short caption doesn't explain them. Add a small legend only if direct labels can't do it.
 - After the build, read the PNG. Check for text overflowing a box (the commonest problem; fix it with a line break or a wider box), crossing arrows, and the width in cm (PNG width / 300 × 2.54 ≤ 16).

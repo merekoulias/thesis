@@ -37,7 +37,7 @@ Diagrams need the draw.io desktop app (`brew install --cask drawio`), or `DRAWIO
 ## Conventions
 
 - **Ids are stable descriptive slugs** (`roc-illustration`), never numbers like "Figure 2.2". Thesis numbering changes whenever a section moves. The id is the file-name stem, and `chapter` records where the asset currently sits. An update never changes the id.
-- **`caption` is the caption text as in Word**, in Greek, without the "Σχήμα N:" / "Πίνακας N:" prefix. If you change it in Word, change it here too. `/thesis-asset audit` compares the two.
+- **`caption` is a short caption, exactly as in Word**: in Greek, at most 12 words, saying only what the asset shows (e.g. "Ενδεικτική καμπύλη ROC (υποθετικά δεδομένα)"), without the "Σχήμα N:" / "Πίνακας N:" prefix. Every asset gets one, placed under figures and diagrams and above tables. What the reader should notice belongs in the running text, and encodings belong in the asset itself (direct labels). `build.py` rejects longer captions. If you change it in Word, change it here too. `/thesis-asset audit` compares the two.
 - **Never edit files in `figures/` or `tables/` by hand.** Change the source and rebuild. `--check` flags hand edits.
 - **Three kinds of source:**
   - `copy`: a pipeline artifact that is already fit for the thesis is copied as is. This is rare, because artifact figures are in English.

@@ -68,6 +68,8 @@ _DRAWIO_CANDIDATES: Tuple[str, ...] = (
     "/Applications/draw.io.app/Contents/MacOS/draw.io",
 )
 _PNG_DPI = 300
+CAPTION_MAX_WORDS = 12
+"""A caption says what the asset shows in a few words; the text explains it."""
 _SVG_DPI = 96  # draw.io and Word both treat 1 px as 1/96 in
 _NUMBER_KEYS: Set[str] = {
     "id",
@@ -162,6 +164,11 @@ def load_manifest(path: Path) -> List[AssetSpec]:
         caption = entry.get("caption")
         if not isinstance(caption, str) or not caption.strip():
             raise ValueError(f"{where} ({asset_id}): 'caption' is required")
+        if len(caption.split()) > CAPTION_MAX_WORDS:
+            raise ValueError(
+                f"{where} ({asset_id}): 'caption' has {len(caption.split())} words; "
+                f"keep it to {CAPTION_MAX_WORDS} or fewer (what the asset shows)"
+            )
         source = entry.get("source")
         if not isinstance(source, dict) or set(source) - _SOURCE_KEYS:
             raise ValueError(

@@ -7,7 +7,7 @@
 #   - id: primary-gaps-baseline          # stable slug = file-name stem; never a number
 #     kind: figure                       # figure | diagram | table
 #     chapter: "6.2"                     # where it appears now; update when it moves
-#     caption: "Κύριες διαφορές ..."     # caption text as in Word, without "Σχήμα N:"
+#     caption: "Κύριες διαφορές ..."     # short caption as in Word (≤ 12 words), without "Σχήμα N:"
 #     used_in: [thesis, slides]          # thesis | slides
 #     source:
 #       copy: artifacts/fairness/summary_baseline/figures/primary_gaps.png
@@ -21,25 +21,16 @@ assets:
   - id: score-decision-outcome
     kind: diagram
     chapter: "2.1"
-    caption: >-
-      Από τη βαθμολογία κινδύνου στην απόφαση πίστωσης. Το μοντέλο αντιστοιχίζει
-      τις μεταβλητές εισόδου X σε βαθμολογία κινδύνου R· η απόφαση Ŷ προκύπτει από
-      τη σύγκριση της R με το κατώφλι t. Η έκβαση Y παρατηρείται μόνο για τις
-      αιτήσεις που εγκρίνονται· για όσες απορρίπτονται μένει άγνωστη (διακεκομμένη
-      γραμμή).
+    caption: Από τη βαθμολογία κινδύνου στην απόφαση πίστωσης
     used_in: [thesis]
     source:
       drawio: thesis_assets/diagrams/score-decision-outcome.drawio
-    notes: Ch. 2 guide Fig. 2.1, referenced in ¶4 and ¶5. Conceptual, no data.
+    notes: Ch. 2 guide Fig. 2.1, referenced in ¶4 and ¶5. Conceptual, no data. Placed in text/chapters/2-credit-scoring-and-ml.docx after ¶4 as the 300-dpi PNG, 15 cm wide (2026-12-01, tracked insertion).
 
   - id: roc-illustration
     kind: figure
     chapter: "2.3"
-    caption: >-
-      Ενδεικτική καμπύλη ROC (υποθετικά δεδομένα, AUC ≈ 0,80). Κάθε σημείο της
-      καμπύλης αντιστοιχεί σε ένα κατώφλι t· όσο αυξάνεται το t, απορρίπτονται
-      λιγότεροι αιτούντες και το σημείο κινείται προς το (0, 0). Η σκιασμένη περιοχή
-      είναι η AUC· η διακεκομμένη διαγώνιος αντιστοιχεί σε τυχαία ταξινόμηση.
+    caption: Ενδεικτική καμπύλη ROC (υποθετικά δεδομένα)
     used_in: [thesis]
     source:
       render: thesis_assets.render.ch2:roc_illustration
@@ -52,13 +43,7 @@ assets:
   - id: model-comparison
     kind: table
     chapter: "2.2"
-    caption: >-
-      Τα τέσσερα μοντέλα πιστωτικής βαθμολόγησης της εργασίας. Από τη logistic
-      regression προς τα σύνολα δέντρων (random forest, LightGBM) και το MLP η
-      ευελιξία αυξάνεται και η ερμηνευσιμότητα μειώνεται· και τα τέσσερα δίνουν βαθμολογία κινδύνου
-      R ∈ [0, 1], στην οποία εφαρμόζεται ο ίδιος κανόνας απόφασης. Η προεπεξεργασία
-      εκτιμάται μόνο στα δεδομένα εκπαίδευσης· οι υπερπαράμετροι δίνονται με τα
-      ονόματα του κώδικα.
+    caption: Σύγκριση των τεσσάρων μοντέλων πιστωτικής βαθμολόγησης
     used_in: [thesis]
     source:
       render: thesis_assets.render.ch2:model_comparison

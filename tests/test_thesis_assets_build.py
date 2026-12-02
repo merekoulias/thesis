@@ -125,6 +125,7 @@ def test_render_outside_its_stem_is_rejected(
         [_asset(kind="chart")],
         [_asset(used_in=["paper"])],
         [_asset(caption="")],
+        [_asset(caption=" ".join(["λέξη"] * (tab.CAPTION_MAX_WORDS + 1)))],
         [_asset(source={"copy": "a", "render": "m:f"})],
         [_asset(source={})],
         [_asset(extra=1)],

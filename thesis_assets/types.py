@@ -28,7 +28,8 @@ class AssetSpec:
         id: Stable slug; also the file-name stem of every output file.
         kind: ``"figure"``, ``"diagram"`` or ``"table"``.
         chapter: Section where the asset currently appears (e.g. ``"6.2"``).
-        caption: Caption exactly as in the thesis (Greek).
+        caption: Short caption exactly as in the thesis (Greek): what the asset
+            shows, in at most ``build.CAPTION_MAX_WORDS`` words.
         used_in: Deliverables that use the asset (``thesis``, ``slides``).
         copy: Repo-relative file to copy as-is.
         render: ``"module:function"`` that writes the asset.

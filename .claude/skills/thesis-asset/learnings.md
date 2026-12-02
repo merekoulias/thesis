@@ -6,6 +6,8 @@ What this skill has learned from the user. Read it before every use. Entries her
 
 - (2026-11-21) The user's own specs for the first two figures (Ch. 2 decision diagram, Ch. 2 ROC illustration) asked for: Times New Roman 11 pt, black and grey only, no title, Greek decimal comma, real Unicode Ŷ, compact enough for the A4 text width. These are now the defaults in `style.md`.
 
+- (2026-12-01, user request) Every asset is followed by a short caption that says what it displays in very few words (≤ 12, enforced by `build.py`). Interpretation goes in the text; encodings are labelled in the asset. Now the rule in `style.md` → Captions.
+
 ## Terms and notation
 
 - (2026-11-23, user request) Model names stay in English in assets (Logistic regression, Random forest, LightGBM, Multilayer perceptron (MLP)); the rest of the asset text is Greek. The glossary keeps the Greek terms for the running text.
