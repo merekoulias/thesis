@@ -4,7 +4,8 @@ description: >-
   Guides the user through writing one thesis section themselves: what the
   section must say, its paragraph plan with the evidence and exact numbers for
   each paragraph, and ordered guiding questions whose answers form each
-  paragraph, with specific clues and source locations. Also reviews a section
+  paragraph, each with the facts it needs (sources folded away for citation
+  and review). Also reviews a section
   the user has written against that guide. Use when the user asks for guidance,
   a plan, an outline or guiding questions for a thesis section or chapter they
   will write, or asks for a review of a section they wrote. Learns from every
@@ -14,7 +15,7 @@ argument-hint: "<section, e.g. 5.1 or 'Ch. 6'> | review <section> [¶n]"
 
 # Section guide
 
-The user writes the section; you plan it. **Do not write the thesis prose.** Give the plan, the evidence and guiding questions with clues so the user can write the Greek text themselves. Write everything in **English**.
+The user writes the section; you plan it. **Do not write the thesis prose.** Give the plan, the evidence and guiding questions with the facts behind them so the user can write the Greek text themselves. Write everything in **English**.
 
 Workflow per paragraph: guide → the user writes → `annotate-paragraph` (citations and English terms, as tracked changes) → paragraph review. Section review comes once all paragraphs are done.
 
@@ -70,10 +71,17 @@ Use this template.
 - **Purpose:** <one sentence: what this paragraph does>
 - **Says:** <1–2 sentence summary of the content>
 - **Evidence:** <exact numbers with source file; figure/table with artifact path, or "—">
-- **Questions:**
-  1. <content question>
-     - *Clue:* <specific facts the answer needs> — [Full Title], `<vault path to the PDF>`, p. <printed> (PDF p. <n>), <§ / Art. / Eq.>
-  2. ...
+
+- [ ] **1. <content question>**
+  - <fact note>
+  - <fact note>
+  - ⚠ <hedge or scope the text must keep>
+  - ✗ <what ¶k already says, or what §x owns: don't repeat>
+- [ ] **2. ...**
+
+> [!quote]- Sources (for annotate-paragraph and review)
+> - Q1: [Full Title], `<vault path to the PDF>`, p. <printed> (PDF p. <n>), <§ / Art. / Eq.> ("<the source's own words, for checking>")
+> - Q2: ...
 
 ### ¶2 ...
 
@@ -93,19 +101,24 @@ Use this template.
 ### Guiding questions
 
 - **The answers, in order, are the paragraph.** Every answer goes into the paragraph; the questions are not a menu to choose from. One question per sentence or two, so the line budget sets the count (a 10–14-line paragraph ≈ 4–7 questions).
+- Each question is an Obsidian checkbox with the question in bold (`- [ ] **1. …**`), so the user can tick what they have written and see where they stopped. Leave the ticks to the user: never tick or untick them.
 - **Content questions only** ("What does a credit score estimate?"), never meta-questions about the paragraph's job, framing or claim discipline.
-- **Opening, transition and handover sentences** get content questions too ("What does the reader still not know that ¶4 answers?"); their clue names the paragraph or section they connect to and what it hands over.
+- **Opening, transition and handover sentences** get content questions too ("What does the reader still not know that ¶4 answers?"); their notes name the paragraph or section they connect to and what it hands over.
 - A paragraph that introduces a figure or table has a question about what it shows.
 - No question repeats what an earlier paragraph or section already says.
 
-### Clues
+### Fact notes, warnings and sources
 
-The user has not read every source in the bibliography and may not remember recent reading, so clues must be **specific enough to answer without rereading the whole source**, but never the finished sentence.
+The user works on the thesis between other tasks, forgets the details between sessions, and does not read the sources. So the notes under a question must carry **everything the answer needs**, with nothing to look up, but never the finished sentence.
 
-- **Give:** the key facts the answer needs (names, dates, terms, the defining idea), the source's own term in a quote of at most a few words, and a scope note where the source is narrower than an easy answer ("source says *can*, not *does*").
-- **Don't give:** a full sentence, a paraphrase that only needs translating, or a long quote.
-- **Location, for a bibliography source:** the full title (also the citation), the PDF's vault path, the printed page and the PDF page when they differ, and the section, article, recital or equation. For a source without pages (HTML), give the section heading.
-- **Location, for the user's own work:** the exact value with its artifact path (and column or row), the writing note's path and heading, or the `decisions.md` row.
+- **Fact notes:** 1–4 short bullets per question in plain English: keywords, names, dates, numbers, `=` and `→`. Fragments, not sentences, and never a sentence that only needs translating.
+- **No English quotes** from the source in the notes. Paraphrase the fact. The one exception is the source's own term when the text should use it (e.g. "target of convenience").
+- **Greek terms inline:** put the glossary's Greek in guillemets after the term at its first appearance in the guide (e.g. threshold «κατώφλι»). Mark terms the glossary lacks as `(new term)` and propose no Greek.
+- **The thesis's own work:** the value written as it goes in the text (Greek separators: 8,07%, 24.825) and what it means. The artifact path goes in Sources.
+- **⚠ line:** a hedge the Greek must keep ("may", "often", "illustrative"), a coding that is the other way round in the source, or a limit on the claim's scope. **✗ line:** what an earlier paragraph already says, or what a later section owns. Each on its own line, never inside a fact note, and only when there is one.
+- **No titles, paths or pages in the notes.** They go in the paragraph's folded `[!quote]-` **Sources** callout, one entry per question, which Obsidian keeps closed. It is for `annotate-paragraph` and review, not for the user.
+- **Location in Sources, for a bibliography source:** the full title (also the citation), the PDF's vault path, the printed page and the PDF page when they differ, the section, article, recital or equation, and the source's own words in a short quote, so review can check the claim. For a source without pages (HTML), give the section heading.
+- **Location in Sources, for the user's own work:** the artifact path (and column or row), the writing note's path and heading, or the `decisions.md` row.
 
 ## Step 3: save and reply (guide mode)
 
@@ -121,7 +134,7 @@ Two scopes. A section is reviewed only after a **section review**, even if every
 
 1. **Get the text.** Use the paragraph the user pasted; otherwise find it in the chapter `.docx` in `text/` (via pandoc). Read its plan and questions in the guide, and the paragraphs before and after it.
 2. **Question coverage.** Match each sentence to the question it answers. Report it as a table: `Q# | answered? | the sentence (quoted, shortened)`. Then list unanswered questions, answers out of order, and sentences that answer no question (additions: check that a collected source supports them).
-3. **Content against the sources.** For each claim, open the source at the clue's location and check that the claim says what the source says: scope (*can* vs *does*), dates, numbers (exact match with Evidence), and English phrases whose meaning shifted in translation. Flag any sentence that is a near-translation of a source sentence without quotation marks; a direct quote needs quotation marks and `[Full Title, p. <n>]`.
+3. **Content against the sources.** For each claim, open the source at the location in the paragraph's **Sources** callout (older guides: the clue) and check that the claim says what the source says: scope (*can* vs *does*), dates, numbers (exact match with Evidence), and English phrases whose meaning shifted in translation. Flag any sentence that is a near-translation of a source sentence without quotation marks; a direct quote needs quotation marks and `[Full Title, p. <n>]`.
 4. **Paragraph shape.** It does the one job in its **Purpose**; the first sentence says what the paragraph is about; the sentences connect into an argument rather than reading as a list of answers; it fits its line budget.
 5. **Writing rules.** Check against `thesis-writing.mdc`:
    - Citations (inserted by `annotate-paragraph`, which runs before review): `[Full Title]` right after the claim it supports, in the bibliography. If they are missing, point the user to `annotate-paragraph` instead of adding them.

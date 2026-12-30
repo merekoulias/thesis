@@ -18,7 +18,7 @@ The user wrote the paragraph; you only **insert** citations and English terms. N
 
 1. `learnings.md` (next to this file). Learnings override the defaults below.
 2. `.cursor/rules/thesis-writing.mdc`, rules 1 (citations) and 7 (terms).
-3. The guide for the section in vault `text/guides/` (`/Users/c4t/c4t-vault/1-Projects/Uni/thesis/text/guides/`): the paragraph's questions and clues.
+3. The guide for the section in vault `text/guides/` (`/Users/c4t/c4t-vault/1-Projects/Uni/thesis/text/guides/`): the paragraph's questions and its folded **Sources** callout (older guides: the clues).
 4. `text/glossary.md`.
 5. The chapter `.docx` in `text/` (read with `pandoc <file> -t markdown`): the paragraph, and every earlier paragraph of the chapter.
 
@@ -26,7 +26,7 @@ If a Word lock file `text/~$<name>.docx` exists, the document is open in Word: a
 
 ## Step 1: citations
 
-- Match each sentence to the guide question it answers. The question's clue gives the source: insert `[Full Title]` right after the claim it supports, before the sentence's full stop. Several sources: `[Title A], [Title B]`.
+- Match each sentence to the guide question it answers. The question's entry in the paragraph's Sources callout (older guides: its clue) gives the source: insert `[Full Title]` right after the claim it supports, before the sentence's full stop. Several sources: `[Title A], [Title B]`.
 - **Direct quote** (text in quotation marks): add the page, `[Full Title, p. <printed page>]`.
 - A sentence that answers no question: search the vault `bibliography/` (notes and PDFs) for a source and check it in the PDF. If none supports it, insert `[TODO: source for <claim>]`. Don't search outside the vault.
 - A sentence that needs no citation (a transition, the section's own question, a handover, the thesis's own results with a figure or table reference) gets none.
