@@ -1,0 +1,31 @@
+.claude/skills/annotate-paragraph/learnings.md
+  s_eb8288269e53bc::t_ff8ab70c80940f 13-21
+.claude/skills/section-guide/learnings.md
+  s_09f2bf0e7c56e9::t_8756fa7db68593 10-11,33-34,39,41-54,70-75,77-85,91,93
+docs/ai-use.md
+  s_09f2bf0e7c56e9::t_9f5a8845280779 51,74-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c40ca8661c98e24a6211c4c402ba5e8198dce149",
+  "prompts": {},
+  "sessions": {
+    "s_09f2bf0e7c56e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d7f1b0e0-8cd8-4ca5-9fbb-ee1e43568096",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "merekoulias <cmerekoulias@gmail.com>"
+    },
+    "s_eb8288269e53bc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "093ed692-6602-49ee-b528-878d3ae29da3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "merekoulias <cmerekoulias@gmail.com>"
+    }
+  }
+}
